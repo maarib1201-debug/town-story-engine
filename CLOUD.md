@@ -26,7 +26,8 @@ No paid service and no API key is used. Each new session starts on a fresh machi
 
 ## Speed
 
-Software drawing is slow: a few seconds per frame on 4 cores, so a 15 second video takes tens of minutes. The cloud
+Software drawing is slow. Measured on 4 cores: the final 1080x1920 version of a 15 second video took 71 minutes, and
+the low-resolution preview took 36 minutes. The finished file is `bounce/clips/<name>/out.mp4`. The cloud
 settings keep full 1080x1920 but use 8 samples and no ray tracing (`final_samples`, `final_quality`).
 Long videos take hours; keep cloud videos short, or render them on a computer with a graphics card.
 
