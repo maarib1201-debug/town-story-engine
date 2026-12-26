@@ -63,7 +63,7 @@
      "prop": "cookie_jar",
      "name": "cookie jar",
      "on": "dining_table",
-     "x": 0.0
+     "x": -6.0
     }
    ],
    "place": {
@@ -119,11 +119,14 @@
      "height": "chest"
     },
     {
-     "on": "prop:cookie jar",
+     "on": [
+      "leo",
+      "prop:cookie jar"
+     ],
      "size": "medium",
      "az": 0,
-     "at": "w4",
-     "height": "high"
+     "height": "high",
+     "at": "w3"
     }
    ]
   },
@@ -397,7 +400,7 @@
       "mom"
      ],
      "size": "wide",
-     "az": 0,
+     "az": 28,
      "at": 0,
      "height": "chest"
     },
