@@ -20,12 +20,10 @@ This machine has 4 processor cores and no graphics card was found.
 the preview. At that rate, one 45 to 60 second video takes about 3.5 to 5 hours of final drawing, and six take
 21 to 28 hours. 720x1280 should be faster, but it has not been measured.
 
-## To try again
+## Update: where the work is
 
-On your computer, in the project folder, save your work to `finish-videos` and send it to GitHub. It needs
-`CLOUD_TASK.md` and everything the six videos use (scripts, staging plans, any new characters or sets).
-
-The cloud setup (`cloud/setup.sh`) is on `claude/keen-einstein-fx4idm`, not on `main`. Include it in `finish-videos`
-or the cloud machine has to set itself up from scratch.
+`finish-videos` was uploaded to the private repository `iamdagoat1007-dev/town-videos`, not to this one. This session
+was refused access to it. To continue, connect the `iamdagoat1007-dev` GitHub account to Claude, install the Claude
+GitHub App on that repository, and start a new cloud session with it selected.
 
 Nothing was posted or published.
