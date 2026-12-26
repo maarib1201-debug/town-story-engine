@@ -68,3 +68,9 @@ Full rules: **bounce/STORY_PIPELINE.md**. Read it before staging a video. The ma
 | `bounce/render/`, `bounce/render/setlib/` | sets (built-in and saved) |
 | `examples/demo/` | the smallest complete example (script.txt + plan.json) |
 | `assets/` | characters, set models, sounds, textures, fonts |
+
+## Cloud and licences
+
+- On a cloud Linux machine run `bash cloud/setup.sh`, then use `.venv/bin/python` for the commands above. See CLOUD.md.
+- Default `"assets": "original"` and voice `kokoro`: keep it that way unless the user asks for the Roblox items or
+  another voice. A new character in this mode = one new line in `tools/make_original_cast.py`.

@@ -187,6 +187,14 @@ def cmd_check(a):
     print("\n%d problem(s)" % bad)
 
 
+def _final_args(a):
+    sys.path.insert(0, ROOT)
+    import settings
+    cfg = settings.load()
+    return ["--res", "1080x1920", "--samples", str(cfg["final_samples"]), "--quality", cfg["final_quality"],
+            "--jobs", a.jobs]
+
+
 def _render(a, extra):
     d = clip_dir(a.name)
     subprocess.run([sys.executable, os.path.join(B, "tools", "story_render.py"), d] + extra, check=True)
@@ -208,7 +216,7 @@ def cmd_demo(a):
     cmd_check(a)
     print("3/3 drawing the video (about 1-5 minutes)...")
     if a.final:
-        _render(a, ["--res", "1080x1920", "--samples", "24", "--quality", "final", "--jobs", a.jobs])
+        _render(a, _final_args(a))
     else:
         _render(a, ["--res", "540x960", "--samples", "8", "--jobs", "4"])
     print()
@@ -217,14 +225,16 @@ def cmd_demo(a):
 
 def cmd_cast():
     """Every character you can put in a video (assets/avatars_classic/<name>)."""
-    base = os.path.join(ROOT, "assets", "avatars_classic")
+    sys.path.insert(0, ROOT)
+    import settings
+    base = settings.avatar_root()
     names = sorted(n for n in os.listdir(base) if os.path.exists(os.path.join(base, n, "avatar.json")))
     roles = {}
     for n in names:
         spec = os.path.join(ROOT, "avatars_classic", n + ".json")
         if os.path.exists(spec):
             roles[n] = json.load(open(spec, encoding="utf8")).get("role", "")
-    print("%d characters (picture of all of them: assets/cast_lineup.jpg; after adding characters: python tools/cast_picture.py):" % len(names))
+    print("%d characters (picture of all of them: %s):" % (len(names), "assets/cast_original.jpg" if settings.original_assets() else "assets/cast_lineup.jpg"))
     for n in names:
         print("  %-12s %s" % (n, roles.get(n, "")))
 
@@ -260,7 +270,7 @@ def main():
         _render(a, ["--res", "540x960", "--samples", "8", "--jobs", "4"])
         subprocess.run([sys.executable, os.path.join(B, "tools", "frame_qc.py"), clip_dir(a.name)])
     elif a.cmd == "final":
-        _render(a, ["--res", "1080x1920", "--samples", "24", "--quality", "final", "--jobs", a.jobs])
+        _render(a, _final_args(a))
     elif a.cmd == "dub":
         cmd_dub(a)
     elif a.cmd == "post":

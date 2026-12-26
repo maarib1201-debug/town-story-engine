@@ -14,10 +14,13 @@ SETTINGS = os.path.join(ROOT, "settings.json")
 KEYS = os.path.join(ROOT, "keys.env")
 
 DEFAULTS = {
-    "voice": {"provider": "edge", "speed": 1.1,
+    "voice": {"provider": "kokoro", "speed": 1.1,
               "edge_voice": "en-US-AndrewNeural", "kokoro_voice": "am_puck", "elevenlabs_voice": "TX3LPaxmHKxFdv7VOQHJ"},
     "blender": "",
+    "assets": "original",       # "original" = only this project's own art; "bundled" = Roblox items
     "render_jobs": 3,
+    "final_samples": 24,        # final render: anti-aliasing samples and quality ("final" adds ray tracing)
+    "final_quality": "final",
 }
 
 
@@ -45,6 +48,19 @@ def key(name):
                 if k.strip() == name and v.strip().strip('"'):
                     return v.strip().strip('"')
     return None
+
+
+def original_assets():
+    """True unless settings.json (or the ASSETS env var) asks for the bundled Roblox characters and models."""
+    mode = os.environ.get("ASSETS") or load().get("assets") or "original"
+    if mode not in ("original", "bundled"):
+        sys.exit('"assets" must be "original" or "bundled", not %r' % mode)
+    return mode == "original"
+
+
+def avatar_root():
+    """Folder holding the characters for the current asset mode."""
+    return os.path.join(ROOT, "assets", "avatars_original" if original_assets() else "avatars_classic")
 
 
 def blender_exe(required=True):

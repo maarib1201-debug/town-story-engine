@@ -1,0 +1,510 @@
+{
+ "cast": {
+  "leo": "red",
+  "mia": "mia",
+  "mom": "mom",
+  "jax": "jax"
+ },
+ "beats": [
+  {
+   "text": "In this town, every lie makes you float.",
+   "set": "school_front",
+   "place": {
+    "leo": [
+     0,
+     0.5,
+     0
+    ],
+    "mia": [
+     6,
+     -1,
+     30
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "fly",
+     "at": 0,
+     "h": 6
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "mia",
+     "do": "point",
+     "at": "w3",
+     "xy": [
+      0,
+      0.5
+     ]
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "at": "w3",
+     "face": "shock"
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "Mom asked who ate all the cookies.",
+   "set": "dining_room",
+   "props": [
+    {
+     "prop": "cookie_jar",
+     "name": "cookie jar",
+     "on": "dining_table",
+     "x": 0.0
+    }
+   ],
+   "place": {
+    "leo": [
+     -3.5,
+     1,
+     -20
+    ],
+    "mom": [
+     3.5,
+     1,
+     20
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "point",
+     "at": "w1",
+     "xy": [
+      -3,
+      1
+     ]
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": "w1",
+     "face": "angry"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w4",
+     "face": "worried"
+    },
+    {
+     "who": "leo",
+     "do": "eat",
+     "item": "cookie",
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "on": [
+      "leo",
+      "mom"
+     ],
+     "size": "wide",
+     "az": 0,
+     "at": 0,
+     "height": "chest"
+    },
+    {
+     "on": "prop:cookie jar",
+     "size": "medium",
+     "az": 0,
+     "at": "w4",
+     "height": "high"
+    }
+   ]
+  },
+  {
+   "text": "I said, not me, and my feet left the floor.",
+   "set": "dining_room",
+   "props": [
+    {
+     "prop": "cookie_jar",
+     "name": "cookie jar",
+     "on": "dining_table",
+     "x": 3.0
+    }
+   ],
+   "place": {
+    "leo": [
+     -3,
+     1,
+     -20
+    ],
+    "mom": [
+     4,
+     1,
+     50
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "leo",
+     "do": "fly",
+     "at": "w5",
+     "h": 2.5
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w6",
+     "face": "shock"
+    },
+    {
+     "who": "mom",
+     "do": "shock",
+     "at": "w7"
+    }
+   ]
+  },
+  {
+   "text": "So I blamed my friend Jax.",
+   "set": "dining_room",
+   "props": [
+    {
+     "prop": "cookie_jar",
+     "name": "cookie jar",
+     "on": "dining_table",
+     "x": 3.0
+    }
+   ],
+   "flying": {
+    "leo": 2.5
+   },
+   "place": {
+    "leo": [
+     -3,
+     1,
+     -20
+    ],
+    "jax": [
+     3.5,
+     1,
+     20
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "point",
+     "at": "w2",
+     "xy": [
+      3.5,
+      1
+     ]
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w2",
+     "face": "sus"
+    },
+    {
+     "who": "jax",
+     "do": "shock",
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "on": [
+      "leo",
+      "jax"
+     ],
+     "size": "wide",
+     "az": 0,
+     "at": 0,
+     "height": "chest"
+    },
+    {
+     "on": "jax",
+     "size": "medium",
+     "az": 10,
+     "at": "w3",
+     "height": "chest"
+    }
+   ]
+  },
+  {
+   "text": "Next thing I knew, I was higher than the school.",
+   "set": "school_front",
+   "flying": {
+    "leo": 4
+   },
+   "place": {
+    "leo": [
+     0,
+     0.5,
+     0
+    ],
+    "mia": [
+     6,
+     0,
+     15
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "fly",
+     "at": "w4",
+     "h": 11,
+     "dur": 1.2
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w4",
+     "face": "scream"
+    },
+    {
+     "who": "mia",
+     "do": "shock",
+     "at": "w6"
+    }
+   ],
+   "life": [
+    3,
+    1
+   ],
+   "shots": [
+    {
+     "on": [
+      "leo",
+      "mia"
+     ],
+     "size": "wide",
+     "az": -10,
+     "at": 0,
+     "height": "chest"
+    },
+    {
+     "on": "leo",
+     "size": "wide",
+     "az": 20,
+     "at": "w5",
+     "height": "ground"
+    }
+   ]
+  },
+  {
+   "text": "So I yelled, fine, I ate them!",
+   "set": "school_front",
+   "flying": {
+    "leo": 8
+   },
+   "place": {
+    "leo": [
+     0,
+     0.5,
+     0
+    ],
+    "mom": [
+     6,
+     0,
+     30
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w1",
+     "face": "cry"
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": "w3",
+     "pose": {
+      "arms.swing": [
+       150,
+       150
+      ]
+     }
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "sus"
+    },
+    {
+     "who": "leo",
+     "do": "eat",
+     "item": "cookie",
+     "at": "w4"
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "Down I fell, right in front of Mom.",
+   "set": "driveway",
+   "place": {
+    "leo": [
+     -2,
+     2,
+     0
+    ],
+    "mom": [
+     4.5,
+     1,
+     40
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "drop",
+     "at": "w2",
+     "height": 9,
+     "face": "dizzy"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": "w5",
+     "face": "smug"
+    }
+   ],
+   "shots": [
+    {
+     "on": [
+      "leo",
+      "mom"
+     ],
+     "size": "wide",
+     "az": 0,
+     "at": 0,
+     "height": "chest"
+    },
+    {
+     "on": "leo",
+     "size": "medium",
+     "az": 15,
+     "at": "w4",
+     "height": "chest"
+    }
+   ]
+  },
+  {
+   "text": "She smiled and said, I'm not mad.",
+   "set": "driveway",
+   "place": {
+    "mom": [
+     0,
+     1,
+     0
+    ],
+    "leo": [
+     -5,
+     0,
+     -40
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "face",
+     "at": "w1",
+     "face": "grin"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "mom",
+     "do": "nod",
+     "at": "w4"
+    }
+   ]
+  },
+  {
+   "text": "Then Mom started floating.",
+   "set": "driveway",
+   "place": {
+    "mom": [
+     0,
+     1,
+     0
+    ],
+    "leo": [
+     -5,
+     0,
+     -40
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "fly",
+     "at": "w2",
+     "h": 5,
+     "dur": 1.0
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": "w2",
+     "face": "shock"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w3",
+     "face": "scream"
+    },
+    {
+     "who": "leo",
+     "do": "shock",
+     "at": "w3"
+    }
+   ],
+   "shots": [
+    {
+     "on": [
+      "mom",
+      "leo"
+     ],
+     "size": "wide",
+     "az": 0,
+     "at": 0,
+     "height": "chest"
+    },
+    {
+     "on": "mom",
+     "size": "wide",
+     "az": 15,
+     "at": "w3",
+     "height": "ground"
+    }
+   ]
+  }
+ ]
+}

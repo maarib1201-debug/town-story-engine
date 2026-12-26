@@ -5,12 +5,16 @@ place(model_id, loc=(x, y, z), yaw=0, scale=1) -> root object.   Models are in s
 import json
 import math
 import os
+import sys
 
 import bpy
 import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODELS = os.path.join(ROOT, "assets", "models")
+sys.path[:0] = [ROOT, os.path.dirname(os.path.abspath(__file__))]
+import settings  # noqa: E402
+import standins  # noqa: E402
 _cache = {}
 _mats = {}
 
@@ -88,10 +92,33 @@ def _mesh(name, v, f, colors=None, uv=None):
     return me
 
 
+def _standin(model_id):
+    """Our own box-built version of a model (blender/standins.py); nothing is read from assets/models."""
+    quads = ((0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7))
+    verts, faces, cols = [], [], []
+    for (sx, sy, sz), (cx, cy, cz), hx in standins.SHAPES.get(model_id, []):
+        o = len(verts)
+        for z in (-sz / 2, sz / 2):
+            for x, y in ((-sx / 2, -sy / 2), (sx / 2, -sy / 2), (sx / 2, sy / 2), (-sx / 2, sy / 2)):
+                verts.append((cx + x, cy + y, cz + z))
+        rgb = [int(hx[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+        for a, b, c, d in quads:
+            faces += [(o + a, o + b, o + c), (o + a, o + c, o + d)]
+            cols += [rgb, rgb]
+    if not verts:
+        return [], dict(size_studs=[0, 0, 0], textured=[])
+    v = np.array(verts, dtype=np.float32)
+    me = _mesh("standin_" + model_id, v, np.array(faces), colors=np.array(cols, dtype=np.float32))
+    return [(me, _vcol_material("solid"))], dict(size_studs=list(v.max(0) - v.min(0)), textured=[])
+
+
 def load(model_id):
     """Mesh datablocks for a converted model: list of (mesh, material)."""
     model_id = str(model_id)
     if model_id in _cache:
+        return _cache[model_id]
+    if settings.original_assets():
+        _cache[model_id] = _standin(model_id)
         return _cache[model_id]
     folder = os.path.join(MODELS, model_id)
     meta = json.load(open(os.path.join(folder, "model.json")))

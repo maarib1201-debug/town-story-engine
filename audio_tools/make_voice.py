@@ -109,7 +109,7 @@ def make(clip, provider=None, voice=None, speed=None):
     for old in ("vo_raw.mp3", "vo_raw.wav"):
         if os.path.exists(os.path.join(out_dir, old)):
             os.remove(os.path.join(out_dir, old))
-    order = [provider] + [p for p in ("edge", "kokoro") if p != provider]
+    order = [provider] + [p for p in ("kokoro",) if p != provider]
     for i, p in enumerate(order):
         v = (voice or cfg.get(p + "_voice")) if i == 0 else cfg.get(p + "_voice")
         v = (v or DEFAULT_VOICE[p]).split(" ")[0]

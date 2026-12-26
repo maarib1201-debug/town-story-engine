@@ -31,6 +31,8 @@ import rbx_import  # noqa: E402
 import sets as bsets  # noqa: E402  (bounce/render/sets.py)
 
 argv = sys.argv[sys.argv.index("--") + 1:]
+sys.path.insert(0, ROOT)
+import settings  # noqa: E402
 bake_path, outdir = os.path.abspath(argv[0]), os.path.abspath(argv[1])
 
 
@@ -115,9 +117,14 @@ bsets.finish(LOOK)
 
 # ------------------------------------------------------------------ actors
 rigs = {}
+ORIGINAL = settings.original_assets()
 for name, avatar in data["actors"].items():
     cdir = os.path.join(ROOT, "assets", "avatars_classic", avatar)      # real catalogue shirts/pants
     adir = cdir if os.path.isdir(cdir) and not os.environ.get("PAINTED") else os.path.join(ROOT, "assets", "avatars", avatar)
+    if ORIGINAL:          # never fall back to the bundled Roblox characters
+        adir = os.path.join(settings.avatar_root(), avatar)
+        if not os.path.isdir(adir):
+            sys.exit("no original character %r: add it to tools/make_original_cast.py" % avatar)
     rig = rbx_import.import_avatar(adir, name)
     rig["root"].rotation_mode = "XYZ"
     rigs[name] = rig

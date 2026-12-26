@@ -48,6 +48,14 @@ Your finished video appears at `bounce/clips/<name>/out.mp4` (1080x1920, ready f
 
 ---
 
+## Running in the cloud, and asset licences
+
+No computer of your own needs to stay on: see **[CLOUD.md](CLOUD.md)** (`bash cloud/setup.sh`).
+
+This fork draws **original characters and set pieces** by default (`"assets": "original"` in settings.json) and
+narrates with the open-source **Kokoro** voice. The Roblox items described below are only used if you set
+`"assets": "bundled"`; the Microsoft voice only if you choose `"provider": "edge"`.
+
 ## Free vs paid options
 
 | part | free option (default) | other options |

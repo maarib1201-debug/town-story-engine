@@ -15,6 +15,8 @@ B = os.path.dirname(HERE)
 ROOT = os.path.dirname(B)
 sys.path.insert(0, os.path.join(ROOT, "blender"))
 import rbx_import  # noqa: E402
+sys.path.insert(0, ROOT)
+import settings  # noqa: E402
 
 job = json.load(open(sys.argv[sys.argv.index("--") + 1]))
 FACES = os.path.join(ROOT, "assets", "generated", "faces")
@@ -135,7 +137,7 @@ def set_face(rig, fname):
 
 
 def build(name, st, loc=(0, 0)):
-    adir = os.path.join(ROOT, "assets", "avatars_classic", st["avatar"])
+    adir = os.path.join(settings.avatar_root(), st["avatar"])
     rig = rbx_import.import_avatar(adir, name)
     r = rig["root"]
     r.rotation_mode = "XYZ"
